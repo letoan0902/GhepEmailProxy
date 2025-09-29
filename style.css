@@ -1,0 +1,130 @@
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --muted: #64748b;
+  --text: #0f172a;
+  --primary: #2563eb;
+  --primary-600: #1d4ed8;
+  --accent: #38bdf8;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(2, 6, 23, 0.06);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,0.16), transparent),
+              radial-gradient(800px 400px at 10% 0%, rgba(56,189,248,0.18), transparent),
+              var(--bg);
+  color: var(--text);
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 32px auto 96px; /* add more bottom space so footer doesn't overlap */
+}
+
+header h1 { margin: 0 0 6px; font-size: 28px; }
+header p { margin: 0; color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 2px solid #dbeafe; /* light blue border to make blocks stand out */
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.panel.full { margin-top: 16px; }
+
+label { display: block; font-weight: 600; margin: 6px 6px 8px; color: var(--text); }
+label::after { content: ""; display: block; height: 3px; width: 42px; margin-top: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--accent)); opacity: .25; }
+
+textarea, input[type="text"] {
+  width: 100%;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+textarea { min-height: 220px; resize: vertical; }
+.panel.full textarea { min-height: 200px; }
+
+textarea:hover, input[type="text"]:hover { border-color: #cbd5e1; }
+textarea:focus, input[type="text"]:focus { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18); border-color: var(--primary); }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 6px;
+}
+
+button {
+  background: linear-gradient(180deg, var(--primary), var(--primary-600));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .03s ease, filter .15s ease, box-shadow .2s ease;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+}
+
+button.secondary {
+  background: #eef2ff; /* soft indigo */
+  border: 2px solid #93c5fd; /* clearer border */
+  color: #1e3a8a;
+}
+
+button:disabled { opacity: .85; cursor: not-allowed; }
+
+/* Make sure the copy button is easy to see */
+#btn-copy {
+  background: #eef2ff;
+  border: 2px solid #93c5fd;
+  color: #1e3a8a;
+}
+#btn-copy:hover:not(:disabled) { filter: none; background: #e0e7ff; }
+
+button:hover:not(:disabled) { filter: brightness(1.05); }
+button:active:not(:disabled) { transform: translateY(1px); }
+
+#stats { color: var(--muted); font-size: 13px; }
+.error { color: #dc2626 !important; font-weight: 600; }
+
+footer { margin-top: 16px; color: var(--muted); }
+/* Ensure footer has breathing room on small screens as well */
+footer { padding-bottom: 24px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+

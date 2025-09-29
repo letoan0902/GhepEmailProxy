@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghép Email & Proxy → JSON</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ghép Email & Proxy → JSON</h1>
+            <p>Nhập danh sách theo dòng. Mật khẩu cố định: <code id="pwd-fixed">t24279321</code></p>
+        </header>
+
+        <main class="grid">
+            <section class="panel">
+                <label for="emails">Danh sách Email (mỗi dòng 1 email)</label>
+                <textarea id="emails" placeholder="vd:&#10;hoangvus89697@gmail.com&#10;nguyenduys12620@gmail.com&#10;buitris15958@gmail.com"></textarea>
+            </section>
+
+            <section class="panel">
+                <label for="proxies">Danh sách Proxy (mỗi dòng 1 proxy, định dạng ip:port:user:pass)</label>
+                <textarea id="proxies" placeholder="vd:&#10;103.179.189.197:39407:user39407:1757517983&#10;103.179.189.197:34351:user34351:1757432328&#10;103.179.189.197:29567:user29567:1757517983"></textarea>
+            </section>
+        </main>
+
+        <div class="actions">
+            <input id="password" type="text" value="t24279321" aria-label="Mật khẩu cố định" />
+            <button id="btn-generate">Kết hợp</button>
+            <button id="btn-copy" class="secondary" disabled>Sao chép JSON</button>
+            <span id="stats" aria-live="polite"></span>
+        </div>
+
+        <section class="panel full">
+            <label for="output">Kết quả JSON</label>
+            <textarea id="output" readonly placeholder="Kết quả sẽ hiển thị ở đây..."></textarea>
+        </section>
+
+        <footer>
+            <small>Made for GitHub Pages · Không lưu dữ liệu</small>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

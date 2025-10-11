@@ -26,8 +26,23 @@ body {
   margin: 32px auto 96px; /* add more bottom space so footer doesn't overlap */
 }
 
-header h1 { margin: 0 0 6px; font-size: 28px; }
-header p { margin: 0; color: var(--muted); }
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e5e7eb;
+}
+
+.header-text h1 { margin: 0 0 6px; font-size: 28px; }
+.header-text p { margin: 0; color: var(--muted); }
 
 .grid {
   display: grid;
@@ -125,6 +140,23 @@ footer { padding-bottom: 24px; }
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .logo {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .header-text h1 {
+    font-size: 24px;
+  }
 }
 
 

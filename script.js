@@ -22,17 +22,31 @@ function parseProxy(line) {
 }
 
 function buildItem(email, proxy, fixedPassword) {
-  return {
-    email,
-    password: fixedPassword,
-    proxy: {
-      proxyAxios: true,
-      url: proxy.ip,
-      port: proxy.port,
-      username: proxy.username,
-      password: proxy.password
-    }
-  };
+  if (proxy) {
+    return {
+      email,
+      password: fixedPassword,
+      proxy: {
+        proxyAxios: true,
+        url: proxy.ip,
+        port: proxy.port,
+        username: proxy.username,
+        password: proxy.password
+      }
+    };
+  } else {
+    return {
+      email,
+      password: fixedPassword,
+      proxy: {
+        proxyAxios: false,
+        url: "",
+        port: 0,
+        username: "",
+        password: ""
+      }
+    };
+  }
 }
 
 function formatJson(items) {
@@ -48,8 +62,9 @@ function generate() {
   const fixedPassword = passwordEl.value.trim() || 't24279321';
 
   const proxies = proxyLines.map(parseProxy).filter(Boolean);
-  // Validation: counts must match
-  if (emails.length !== proxies.length) {
+  
+  // Validation: if there are proxies, count must match emails
+  if (proxies.length > 0 && emails.length !== proxies.length) {
     outputEl.value = '';
     btnCopy.disabled = true;
     statsEl.textContent = `Lỗi: số lượng Email (${emails.length}) không khớp số lượng Proxy (${proxies.length}).`;
@@ -57,8 +72,8 @@ function generate() {
     return;
   }
 
-  // Validation: invalid proxy lines
-  if (proxies.length !== proxyLines.length) {
+  // Validation: invalid proxy lines (only if there are proxy lines)
+  if (proxyLines.length > 0 && proxies.length !== proxyLines.length) {
     outputEl.value = '';
     btnCopy.disabled = true;
     statsEl.textContent = `Lỗi: có ${proxyLines.length - proxies.length} dòng proxy không đúng định dạng ip:port:user:pass.`;
@@ -70,7 +85,9 @@ function generate() {
   const count = emails.length;
   const items = [];
   for (let i = 0; i < count; i++) {
-    items.push(buildItem(emails[i], proxies[i], fixedPassword));
+    // If no proxies provided, use null for all items
+    const proxy = proxies.length > 0 ? proxies[i] : null;
+    items.push(buildItem(emails[i], proxy, fixedPassword));
   }
 
   const result = formatJson(items);
